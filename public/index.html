@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>LIGHT WARS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<!-- HOME -->
+<section id="home" class="screen active">
+  <div class="logo"><span class="l1">LIGHT</span><span class="l2">WARS</span></div>
+  <p class="tag">ARENA MULTIPLAYER ONLINE • CONTROLE COM A CÂMERA</p>
+  <div class="panel">
+    <label>SEU NOME</label>
+    <input id="name" maxlength="14" placeholder="Digite seu nome" autocomplete="off">
+    <button id="btnCreate" class="btn primary">CRIAR SALA</button>
+    <div class="or">ou</div>
+    <label>CÓDIGO DA SALA</label>
+    <div class="row">
+      <input id="code" maxlength="5" placeholder="ABCDE" autocomplete="off" style="text-transform:uppercase;text-align:center;letter-spacing:6px">
+      <button id="btnJoin" class="btn secondary">ENTRAR NA SALA</button>
+    </div>
+    <button class="btn cam camBtn">📷 CONECTAR CÂMERA</button>
+    <div class="msg camMsg"></div>
+    <div id="homeErr" class="err"></div>
+  </div>
+  <p class="hint">Sem cadastro. Sem login. Só o nome.</p>
+</section>
+
+<!-- LOBBY -->
+<section id="lobby" class="screen">
+  <div class="lobby-top">
+    <div class="logo small"><span class="l1">LIGHT</span><span class="l2">WARS</span></div>
+    <div class="invite">
+      <div class="codebox">SALA <b id="roomCode">-----</b></div>
+      <button id="btnCopyCode" class="btn mini">COPIAR CÓDIGO</button>
+      <button id="btnCopyLink" class="btn mini primary">COPIAR CONVITE</button>
+    </div>
+  </div>
+  <div class="lobby-grid">
+    <div class="panel">
+      <h3>JOGADORES (<span id="pcount">0</span>)</h3>
+      <ul id="plist" class="plist"></ul>
+      <div id="hostCfg" class="cfg">
+        <label>MAPA</label><select id="mapSel"></select>
+        <label>DURAÇÃO</label>
+        <select id="durSel"><option value="60">1 minuto</option><option value="120">2 minutos</option><option value="180" selected>3 minutos</option><option value="300">5 minutos</option></select>
+      </div>
+      <div id="cfgInfo" class="cfg"></div>
+      <button id="btnStart" class="btn primary">INICIAR PARTIDA</button>
+      <div id="waitHost" class="msg">Aguardando o criador iniciar a partida…</div>
+      <button class="btn cam camBtn">📷 CONECTAR CÂMERA</button>
+      <div class="msg camMsg"></div>
+    </div>
+    <div class="panel">
+      <h3>ESCOLHA SUA ARMA</h3>
+      <div id="weapons" class="weapons"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen">
+  <canvas id="cv"></canvas>
+  <div id="hudTop"><div id="timer">3:00</div></div>
+  <div id="board"></div>
+  <div id="feed"></div>
+  <div id="myhp"><div id="myhpbar"></div><span id="myhptxt">100</span></div>
+  <div id="bigmsg"></div>
+  <div id="camwrap"><video id="vid" playsinline muted></video><canvas id="vidcv" width="240" height="180"></canvas><div id="camstate"></div></div>
+  <div id="touch">
+    <div id="stick"><div id="knob"></div></div>
+    <div id="fireBtn">FOGO</div>
+  </div>
+  <button class="btn mini camBtn" id="camGame">📷 CÂMERA</button>
+  <div id="help">WASD mover • Mouse mirar/atirar • Câmera: mão aberta move, punho fecha = atira</div>
+
+  <div id="death" class="overlay">
+    <h1>VOCÊ FOI ELIMINADO!</h1>
+    <p>Eliminado por <b id="dBy">—</b></p>
+    <div class="stats"><div>PONTUAÇÃO<b id="dScore">0</b></div><div>ELIMINAÇÕES<b id="dKills">0</b></div><div>TEMPO<b id="dTime">0s</b></div></div>
+    <button id="btnRespawn" class="btn primary" disabled>VOLTAR À PARTIDA</button>
+  </div>
+  <div id="end" class="overlay">
+    <h2>FIM DA PARTIDA</h2>
+    <h1 id="winner">—</h1>
+    <table id="endTable"></table>
+    <button id="btnAgain" class="btn primary">JOGAR NOVAMENTE</button>
+    <div id="endWait" class="msg">Aguardando o criador…</div>
+  </div>
+</section>
+
+<div id="toast"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
